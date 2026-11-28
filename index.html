@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#14121a" />
+  <title>Mom vs Dad</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mom <span>vs</span> Dad</h1>
+      <div class="scope" role="tablist">
+        <button class="scope-btn active" data-scope="today" role="tab">Today</button>
+        <button class="scope-btn" data-scope="all" role="tab">All time</button>
+      </div>
+    </header>
+
+    <section class="counters">
+      <div class="card mom">
+        <div class="label">MOM</div>
+        <div class="count" id="count-mom">0</div>
+        <div class="adjust">
+          <button data-adjust="mom" data-delta="-1" aria-label="Mom minus one">−1</button>
+          <button data-adjust="mom" data-delta="1" aria-label="Mom plus one">+1</button>
+        </div>
+      </div>
+      <div class="card dad">
+        <div class="label">DAD</div>
+        <div class="count" id="count-dad">0</div>
+        <div class="adjust">
+          <button data-adjust="dad" data-delta="-1" aria-label="Dad minus one">−1</button>
+          <button data-adjust="dad" data-delta="1" aria-label="Dad plus one">+1</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="versus">
+      <div class="bar"><div class="bar-mom" id="bar-mom"></div><div class="bar-dad" id="bar-dad"></div></div>
+      <div class="versus-text" id="versus-text">No calls yet</div>
+    </section>
+
+    <section class="control">
+      <button id="start" class="start">Start listening</button>
+      <div class="status" id="status">Tap start. First load downloads the speech model (~40 MB).</div>
+      <div class="meter"><div id="meter-fill"></div></div>
+      <div class="heard">Hearing: <span id="heard">—</span></div>
+    </section>
+
+    <section class="log">
+      <h2>Recent</h2>
+      <ul id="log"></ul>
+    </section>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <label>
+        Min confidence: <strong id="conf-value">0.50</strong>
+        <input type="range" id="conf" min="0" max="1" step="0.05" value="0.5" />
+      </label>
+      <p class="hint">Raise it if it counts things nobody said. Lower it if it misses real ones. Each detection in "Recent" shows its confidence.</p>
+      <p class="hint" id="wakelock-info"></p>
+      <button id="reset-today" class="danger">Reset today</button>
+      <button id="reset-all" class="danger">Reset everything</button>
+    </details>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
