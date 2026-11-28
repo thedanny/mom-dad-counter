@@ -22,7 +22,9 @@
     <section class="counters">
       <div class="card mom">
         <div class="label">MOM</div>
+        <div class="words-on" id="words-mom"></div>
         <div class="count" id="count-mom">0</div>
+        <div class="rate" id="rate-mom">— / min</div>
         <div class="adjust">
           <button data-adjust="mom" data-delta="-1" aria-label="Mom minus one">−1</button>
           <button data-adjust="mom" data-delta="1" aria-label="Mom plus one">+1</button>
@@ -30,7 +32,9 @@
       </div>
       <div class="card dad">
         <div class="label">DAD</div>
+        <div class="words-on" id="words-dad"></div>
         <div class="count" id="count-dad">0</div>
+        <div class="rate" id="rate-dad">— / min</div>
         <div class="adjust">
           <button data-adjust="dad" data-delta="-1" aria-label="Dad minus one">−1</button>
           <button data-adjust="dad" data-delta="1" aria-label="Dad plus one">+1</button>
@@ -41,6 +45,7 @@
     <section class="versus">
       <div class="bar"><div class="bar-mom" id="bar-mom"></div><div class="bar-dad" id="bar-dad"></div></div>
       <div class="versus-text" id="versus-text">No calls yet</div>
+      <div class="listened" id="listened"></div>
     </section>
 
     <section class="control">
@@ -57,6 +62,11 @@
 
     <details class="settings">
       <summary>Settings</summary>
+      <div class="words">
+        <div class="words-title">Words to count</div>
+        <div class="chips" id="word-chips"></div>
+        <p class="hint">Words that are turned off are still recognized but not counted, so "mommy" won't sneak in as "mom". At least one word stays on.</p>
+      </div>
       <label>
         Min confidence: <strong id="conf-value">0.50</strong>
         <input type="range" id="conf" min="0" max="1" step="0.05" value="0.5" />

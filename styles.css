@@ -80,5 +80,18 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .settings summary { cursor: pointer; color: var(--muted); }
 .settings label { display: block; margin-top: 12px; }
 .settings input[type=range] { width: 100%; margin-top: 8px; }
+.rate { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mom .rate { color: var(--mom); }
+.dad .rate { color: var(--dad); }
+.listened { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.words-on { color: var(--muted); font-size: 0.75rem; min-height: 1em; margin-top: 2px; }
+.words-on.off { color: var(--danger); }
+.words { margin-top: 12px; }
+.words-title { margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border-radius: 999px; background: #2c2838; color: var(--muted); border: 2px solid transparent; }
+.chip.on.mom { border-color: var(--mom); color: var(--text); }
+.chip.on.dad { border-color: var(--dad); color: var(--text); }
+.chip:not(.on) { text-decoration: line-through; }
 .hint { color: var(--muted); font-size: 0.85rem; }
 .danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 8px 12px; border-radius: 10px; margin: 4px 8px 4px 0; }
