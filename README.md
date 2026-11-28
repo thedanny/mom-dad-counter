@@ -36,3 +36,8 @@ Open http://localhost:8123. Browsers allow the mic on `localhost`, but **an iPho
 - Each detection in **Recent** shows its confidence. In this word-restricted mode most hits come through at
   1.00, so the confidence slider in Settings only filters out borderline guesses.
 - It counts anyone who says the words, adults and the TV included.
+
+## License
+[MIT](LICENSE): anyone can use, copy, modify and share it, including commercially, as long as they keep
+the copyright notice. The speech library ([vosk-browser](https://github.com/ccoreilly/vosk-browser)) and
+the Vosk model it loads are separate projects under the Apache 2.0 license.
